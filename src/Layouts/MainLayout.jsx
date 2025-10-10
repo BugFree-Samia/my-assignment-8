@@ -1,20 +1,32 @@
 import React from 'react';
-import Navbar from '../Components/Navbar'
-import Footer from '../Components/Footer'
-import { Outlet } from 'react-router'
+import { Outlet, useLocation } from 'react-router';
+import Navbar from '../Components/Navbar';
+import Footer from '../Components/Footer';
+import Banner from '../Components/Banner'; 
 
 const MainLayout = () => {
-    return (
-        <div>
-            <Navbar />
-            <div className="min-h-screen">
+  const location = useLocation();
 
-                <Outlet />
-            </div>
-            <Footer />
+  // Condition to check if the current path is the Home page ("/")
+  const isHomePage = location.pathname === '/'; 
 
-        </div>
-    );
+  return (
+    <div>
+      {/* 1. Navbar will ALWAYS render at the top */}
+      <Navbar />
+
+      {/* 2. Banner will ONLY render if it's the Home Page */}
+      {isHomePage && <Banner />} 
+      
+      {/* 3. Outlet will render the main content of the current page (Home, Apps, Installation, etc.) */}
+      <div className="min-h-screen">
+          <Outlet />
+      </div>
+
+      {/* 4. Footer will ALWAYS render at the bottom */}
+      <Footer />
+    </div>
+  );
 };
 
 export default MainLayout;

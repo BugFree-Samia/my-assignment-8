@@ -1,50 +1,94 @@
-// import { useState } from "react";
 import AppsData from "./App";
-import logo from "./../../../public/assets/logo.png"
-import download from "./../../../public/assets/icon-downloads.png"
-import rating from "./../../../public/assets/icon-ratings.png"
+import logo from "./../../../public/assets/logo.png";
+import download from "./../../../public/assets/icon-downloads.png";
+import rating from "./../../../public/assets/icon-ratings.png";
 import { Link } from "react-router";
 
-const Apps = () => {
-  // const [loading, setLoading] = useState(false)
+// Helper function to format download numbers (e.g. 7000000 → 7M)
+const formatDownloads = (num) => {
+  if (num >= 1000000) return (num / 1000000).toFixed(1) + "M";
+  if (num >= 1000) return (num / 1000).toFixed(1) + "K";
+  return num;
+};
 
+const Apps = () => {
   if (AppsData.length < 1) {
-    <div className=" flex justify-center items-center">
-      <img className="w-10 text-center animate-spin" src={logo} alt="" />
-      <p className="text-blue-500">Loading...</p>
-    </div>
+    return (
+      <div className="flex justify-center items-center h-screen">
+        <img className="w-10 animate-spin" src={logo} alt="loading" />
+        <p className="text-blue-500 ml-2">Loading...</p>
+      </div>
+    );
   }
 
-
-
-
   return (
-    <div className="p-6">
-      <h1 className="text-2xl font-bold mb-4">All Apps</h1>
-      <h1 className="text-2xl font-bold mb-4">Total App {}</h1>
+    <div className="p-6 max-w-7xl mx-auto">
+      {/* Title */}
+      <h1 className="text-3xl sm:text-4xl font-bold mb-2 mt-10 text-center text-gray-800">
+        Our All Applications
+      </h1>
+      <p className="text-base sm:text-lg text-[#627382] mb-10 text-center">
+        Explore all apps on the market developed by us. We code for millions.
+      </p>
 
+      {/* Header Row with count + search */}
+      <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-6">
+        <h1 className="text-lg sm:text-xl font-semibold text-gray-700">
+          Apps Found: {AppsData.length}
+        </h1>
 
-      <div className="grid grid-cols-4 gap-4">
-          {AppsData?.map((app, index) => (
-        <Link to={"/app/:id"}>
-            <div
-              key={index}
-              className="border-2 p-4 rounded-lg shadow-sm hover:shadow-md transition"
-            >
+        <div className="relative w-full sm:w-80">
+          <svg
+            className="absolute left-3 top-3 h-5 w-5 text-gray-400"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M21 21l-4.35-4.35m1.1-5.4A7.25 7.25 0 1110.75 3a7.25 7.25 0 017.25 7.25z"
+            />
+          </svg>
+          <input
+            type="search"
+            placeholder="Search"
+            className="w-full pl-10 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm"
+          />
+        </div>
+      </div>
+
+      {/* App Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        {AppsData.map((app) => (
+          <Link key={app.id} to={`/app/${app.id}`}>
+            <div className="border p-5 rounded-xl shadow-sm hover:shadow-md transition bg-white">
               <img
-                src={app.image}
+                src={app.image || "https://via.placeholder.com/400x250"}
                 alt={app.title}
-                className="w-full h-32 object-cover rounded-md mb-2"
+                className="w-full h-48 object-cover rounded-md mb-3"
               />
               <h3 className="text-lg font-semibold">{app.title}</h3>
-              <p className="text-gray-600 text-sm">{app.companyName}</p>
+              <p className="text-gray-600 text-sm mb-3">{app.companyName}</p>
+
               <div className="flex justify-between items-center">
-                <div className="flex justify-center items-center gap-2"><img className="w-6" src={download} alt="" />{app.downloads}</div>
-                <div className="flex justify-center items-center gap-2"><img className="w-6" src={rating} alt="" />{app.ratingAvg}</div>
+                {/* Downloads */}
+                <div className="flex items-center gap-2 bg-emerald-100 text-green-700 text-sm font-medium px-2 py-1 rounded-md">
+                  <img className="w-4" src={download} alt="downloads" />
+                  {formatDownloads(app.downloads)}
+                </div>
+
+                {/* Rating */}
+                <div className="flex items-center gap-1 bg-orange-100 text-orange-500 text-sm font-medium px-2 py-1 rounded-md">
+                  <img className="w-4" src={rating} alt="rating" />
+                  {app.ratingAvg}
+                </div>
               </div>
             </div>
           </Link>
-          ))}
+        ))}
       </div>
     </div>
   );

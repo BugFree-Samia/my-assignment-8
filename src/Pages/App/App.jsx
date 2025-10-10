@@ -1,6 +1,6 @@
  const AppsData = [
     {
-        image: "https://picsum.photos/200/300?random=1",
+        image: "./../../../public/assets/demo-app (1).webp",
         title: "Bloomify",
         companyName: "GreenPetal Labs",
         id: 1,
@@ -18,7 +18,7 @@
         ],
     },
     {
-        image: "https://picsum.photos/200/300?random=2",
+        image: "./../../../public/assets/demo-app (2).webp",
         title: "TaskTide",
         companyName: "WaveTech Studios",
         id: 2,
@@ -36,7 +36,7 @@
         ],
     },
     {
-        image: "https://picsum.photos/200/300?random=3",
+        image: "./../../../public/assets/demo-app (3).webp",
         title: "NoteNest",
         companyName: "Skyline Apps",
         id: 3,
@@ -54,7 +54,7 @@
         ],
     },
     {
-        image: "https://picsum.photos/200/300?random=4",
+        image: "./../../../public/assets/demo-app (4).webp",
         title: "FitFlow",
         companyName: "MotionForge Ltd",
         id: 4,
@@ -72,7 +72,7 @@
         ],
     },
     {
-        image: "https://picsum.photos/200/300?random=5",
+        image: "./../../../public/assets/demo-app (5).webp",
         title: "SnapVerse",
         companyName: "Lensify Co.",
         id: 5,
@@ -90,7 +90,7 @@
         ],
     },
     {
-        image: "https://picsum.photos/200/300?random=6",
+        image: "./../../../public/assets/demo-app (6).webp",
         title: "BudgetBee",
         companyName: "HiveTech Solutions",
         id: 6,
@@ -108,7 +108,7 @@
         ],
     },
     {
-        image: "https://picsum.photos/200/300?random=7",
+        image: "./../../../public/assets/demo-app (1).webp",
         title: "DreamTune",
         companyName: "SonicVibe Ltd",
         id: 7,
@@ -126,7 +126,7 @@
         ],
     },
     {
-        image: "https://picsum.photos/200/300?random=8",
+        image: "./../../../public/assets/demo-app (2).webp",
         title: "Cookora",
         companyName: "FlavorMind",
         id: 8,
@@ -144,7 +144,7 @@
         ],
     },
     {
-        image: "https://picsum.photos/200/300?random=9",
+        image: "./../../../public/assets/demo-app (3).webp",
         title: "Langify",
         companyName: "EduVerse Inc.",
         id: 9,
@@ -162,7 +162,7 @@
         ],
     },
     {
-        image: "https://picsum.photos/200/300?random=10",
+        image: "./../../../public/assets/demo-app (4).webp",
         title: "CalmNest",
         companyName: "MindEase Apps",
         id: 10,
@@ -180,7 +180,7 @@
         ],
     },
     {
-        image: "https://picsum.photos/200/300?random=11",
+        image: "./../../../public/assets/demo-app (5).webp",
         title: "TripTrail",
         companyName: "WanderDev",
         id: 11,
@@ -198,7 +198,7 @@
         ],
     },
     {
-        image: "https://picsum.photos/200/300?random=12",
+        image: "./../../../public/assets/demo-app (6).webp",
         title: "EduSpark",
         companyName: "LearnCore Technologies",
         id: 12,
@@ -216,7 +216,7 @@
         ],
     },
     {
-        image: "https://picsum.photos/200/300?random=13",
+        image: "./../../../public/assets/demo-app (1).webp",
         title: "PixelPlay",
         companyName: "GameCraft Studio",
         id: 13,
@@ -234,7 +234,7 @@
         ],
     },
     {
-        image: "https://picsum.photos/200/300?random=14",
+        image: "./../../../public/assets/demo-app (2).webp",
         title: "PhotoFix",
         companyName: "Editly Apps",
         id: 14,
@@ -252,7 +252,7 @@
         ],
     },
     {
-        image: "https://picsum.photos/200/300?random=15",
+        image: "./../../../public/assets/demo-app (3).webp",
         title: "ShopSage",
         companyName: "Commercify",
         id: 15,
@@ -270,7 +270,7 @@
         ],
     },
     {
-        image: "https://picsum.photos/200/300?random=16",
+        image: "./../../../public/assets/demo-app (4).webp",
         title: "PetPals",
         companyName: "FurSoft Studios",
         id: 16,
@@ -288,7 +288,7 @@
         ],
     },
     {
-        image: "https://picsum.photos/200/300?random=17",
+        image: "./../../../public/assets/demo-app (5).webp",
         title: "MindMapr",
         companyName: "FlowThink",
         id: 17,
@@ -306,7 +306,7 @@
         ],
     },
     {
-        image: "https://picsum.photos/200/300?random=18",
+        image: "./../../../public/assets/demo-app (6).webp",
         title: "FoodFlicks",
         companyName: "ByteCooks",
         id: 18,
@@ -324,7 +324,7 @@
         ],
     },
     {
-        image: "https://picsum.photos/200/300?random=19",
+        image: "./../../../public/assets/demo-app (1).webp",
         title: "RideNow",
         companyName: "UrbanMove",
         id: 19,
@@ -342,7 +342,7 @@
         ],
     },
     {
-        image: "https://picsum.photos/200/300?random=20",
+        image: "./../../../public/assets/demo-app (2).webp",
         title: "NewsFlash",
         companyName: "ByteStream Media",
         id: 20,
