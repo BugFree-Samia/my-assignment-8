@@ -1,10 +1,11 @@
-import AppsData from "./App";
-import logo from "./../../../public/assets/logo.png";
+// src/pages/App/Apps.jsx
+import React, { useState, useEffect } from "react";
+import AppsData from "./AppsData";
 import download from "./../../../public/assets/icon-downloads.png";
 import rating from "./../../../public/assets/icon-ratings.png";
 import { Link } from "react-router";
 
-// Helper function to format download numbers (e.g. 7000000 → 7M)
+// Helper function to format download numbers
 const formatDownloads = (num) => {
   if (num >= 1000000) return (num / 1000000).toFixed(1) + "M";
   if (num >= 1000) return (num / 1000).toFixed(1) + "K";
@@ -12,14 +13,35 @@ const formatDownloads = (num) => {
 };
 
 const Apps = () => {
-  if (AppsData.length < 1) {
-    return (
-      <div className="flex justify-center items-center h-screen">
-        <img className="w-10 animate-spin" src={logo} alt="loading" />
-        <p className="text-blue-500 ml-2">Loading...</p>
-      </div>
-    );
-  }
+  const [searchTerm, setSearchTerm] = useState("");
+  const [filteredApps, setFilteredApps] = useState(AppsData);
+  const [isSearching, setIsSearching] = useState(false);
+
+  // Search operation with loading
+  useEffect(() => {
+    if (searchTerm.trim() === "") {
+      setFilteredApps(AppsData);
+      return;
+    }
+
+    setIsSearching(true);
+    
+    // Simulate search delay for better UX
+    const searchTimer = setTimeout(() => {
+      const filtered = AppsData.filter(app =>
+        app.title.toLowerCase().includes(searchTerm.toLowerCase())
+      );
+      setFilteredApps(filtered);
+      setIsSearching(false);
+    }, 300);
+
+    return () => clearTimeout(searchTimer);
+  }, [searchTerm]);
+
+  // Function to clear search and show all apps
+  const handleShowAll = () => {
+    setSearchTerm("");
+  };
 
   return (
     <div className="p-6 max-w-7xl mx-auto">
@@ -34,7 +56,7 @@ const Apps = () => {
       {/* Header Row with count + search */}
       <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-6">
         <h1 className="text-lg sm:text-xl font-semibold text-gray-700">
-          Apps Found: {AppsData.length}
+          Apps Found: {isSearching ? "..." : filteredApps.length}
         </h1>
 
         <div className="relative w-full sm:w-80">
@@ -54,22 +76,41 @@ const Apps = () => {
           </svg>
           <input
             type="search"
-            placeholder="Search"
+            placeholder="Search apps..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
             className="w-full pl-10 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm"
           />
+         
+          
+        
         </div>
       </div>
 
       {/* App Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-        {AppsData.map((app) => (
-          <Link key={app.id} to={`/app/${app.id}`}>
-            <div className="border p-5 rounded-xl shadow-sm hover:shadow-md transition bg-white">
+        {isSearching ? (
+          // Show loading during search
+          <div className="col-span-full flex justify-center items-center py-12">
+            <div className="text-center">
+              <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
+              <p className="text-blue-500">Searching apps...</p>
+            </div>
+          </div>
+        ) : filteredApps.length > 0 ? (
+          // Show filtered apps
+          filteredApps.map((app) => (
+            <Link 
+              key={app.id} 
+              to={`/app/${app.id}`}
+              className="border p-5 rounded-xl shadow-sm hover:shadow-md transition bg-white block"
+            >
               <img
                 src={app.image || "https://via.placeholder.com/400x250"}
                 alt={app.title}
                 className="w-full h-48 object-cover rounded-md mb-3"
               />
+              
               <h3 className="text-lg font-semibold">{app.title}</h3>
               <p className="text-gray-600 text-sm mb-3">{app.companyName}</p>
 
@@ -86,9 +127,28 @@ const Apps = () => {
                   {app.ratingAvg}
                 </div>
               </div>
+            </Link>
+          ))
+        ) : (
+          // No results found
+          <div className="col-span-full text-center py-12">
+            <div className="text-gray-500 text-3xl font-medium mb-4">
+              No App Found
             </div>
-          </Link>
-        ))}
+            <p className="text-gray-400 text-lg mb-8">
+              No apps match your search "<span className="font-semibold">{searchTerm}</span>"
+            </p>
+            
+            <div className="mt-8 flex justify-center items-center w-full">
+              <button 
+                onClick={handleShowAll}
+                className="px-6 py-3 bg-gradient-to-r from-purple-500 to-indigo-500 text-white font-semibold rounded-lg hover:from-purple-600 hover:to-indigo-600 transition-all duration-200 shadow-lg"
+              >
+                Show All Apps
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

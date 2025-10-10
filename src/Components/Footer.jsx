@@ -4,7 +4,7 @@ import logo from "./../../public/assets/logo.png";
 const Footer = () => {
   return (
     <footer className="bg-[#111827] text-gray-300 py-10 px-6 mt-16">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 items-center">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 items-center ">
         {/* Logo + Info */}
         <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
           <div className="flex items-center gap-2 mb-3">
@@ -19,11 +19,11 @@ const Footer = () => {
 
         {/* Links / Navigation */}
         <div className="flex flex-col items-center sm:items-start">
-          <h6 className="text-white font-semibold mb-3 text-lg">Explore</h6>
+          <h6 className="text-white font-semibold mb-3 text-lg">LEGAL</h6>
           <ul className="space-y-2 text-sm">
-            <li><a href="/" className="hover:text-purple-400 transition">Home</a></li>
-            <li><a href="/app" className="hover:text-purple-400 transition">Apps</a></li>
-            <li><a href="/installation" className="hover:text-purple-400 transition">Installation</a></li>
+            <li><a href="" className="hover:text-purple-400 transition">Terms of Use</a></li>
+            <li><a href="" className="hover:text-purple-400 transition">Privacy and Policy</a></li>
+            <li><a href="" className="hover:text-purple-400 transition">Cookie</a></li>
             <li><a href="https://github.com/BugFree-Samia" className="hover:text-purple-400 transition">GitHub</a></li>
           </ul>
         </div>
@@ -54,7 +54,7 @@ const Footer = () => {
                 <path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.34 3.608 1.315.975.975 1.253 2.242 1.315 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.34 2.633-1.315 3.608-.975.975-2.242 1.253-3.608 1.315-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.34-3.608-1.315-.975-.975-1.253-2.242-1.315-3.608C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.85c.062-1.366.34-2.633 1.315-3.608C4.523 2.573 5.79 2.295 7.156 2.233 8.422 2.175 8.802 2.163 12 2.163zm0 1.837c-3.162 0-3.532.012-4.768.07-1.02.046-1.573.216-1.936.38a3.898 3.898 0 0 0-1.415.924 3.898 3.898 0 0 0-.924 1.415c-.164.363-.334.916-.38 1.936-.058 1.236-.07 1.606-.07 4.768s.012 3.532.07 4.768c.046 1.02.216 1.573.38 1.936.216.494.507.941.924 1.415.474.417.921.708 1.415.924.363.164.916.334 1.936.38 1.236.058 1.606.07 4.768.07s3.532-.012 4.768-.07c1.02-.046 1.573-.216 1.936-.38a3.898 3.898 0 0 0 1.415-.924 3.898 3.898 0 0 0 .924-1.415c.164-.363.334-.916.38-1.936.058-1.236.07-1.606.07-4.768s-.012-3.532-.07-4.768c-.046-1.02-.216-1.573-.38-1.936a3.898 3.898 0 0 0-.924-1.415 3.898 3.898 0 0 0-1.415-.924c-.363-.164-.916-.334-1.936-.38-1.236-.058-1.606-.07-4.768-.07zm0 3.838a5.999 5.999 0 1 1 0 11.998 5.999 5.999 0 0 1 0-11.998zm0 9.868a3.87 3.87 0 1 0 0-7.74 3.87 3.87 0 0 0 0 7.74zm7.2-10.847a1.4 1.4 0 1 1-2.8 0 1.4 1.4 0 0 1 2.8 0z" />
               </svg>
             </a>
-            <a href="#" className="hover:text-blue-500 transition">
+            <a href="#" className="hover:text-blue-500">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="22"

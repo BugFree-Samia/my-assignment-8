@@ -14,7 +14,7 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className="bg-white shadow-sm fixed w-full top-0 left-0 z-50">
+    <nav className="bg-white shadow-sm w-full top-0 left-0 z-50">
       <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2">
@@ -40,14 +40,14 @@ const Navbar = () => {
           ))}
         </ul>
 
-        {/* GitHub Button (visible on all devices) */}
+        {/*  Contribute Button */}
         <a
           href="https://github.com/BugFree-Samia"
           target="_blank"
           rel="noreferrer"
-          className="hidden sm:flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-500 to-indigo-500 text-white rounded-lg shadow hover:opacity-90"
+          className="flex items-center gap-2 px-3 sm:px-4 py-2 text-sm sm:text-base bg-gradient-to-r from-purple-500 to-indigo-500 text-white rounded-lg shadow hover:opacity-90 transition-all"
         >
-          <img src={github} alt="GitHub" className="w-5" />
+          <img src={github} alt="GitHub" className="w-4 sm:w-5" />
           <span>Contribute</span>
         </a>
 
@@ -76,7 +76,7 @@ const Navbar = () => {
 
       {/* Mobile Dropdown Menu */}
       {open && (
-        <div className="md:hidden bg-white border-t shadow-sm z-[60]">
+        <div className="md:hidden bg-white border-t shadow-sm">
           <ul className="flex flex-col p-4 space-y-2">
             {menuItems.map((item) => (
               <li key={item.path}>
@@ -93,19 +93,6 @@ const Navbar = () => {
                 </Link>
               </li>
             ))}
-
-            {/* Contribute Button for Mobile */}
-            <li className="pt-3 border-t">
-              <a
-                href="https://github.com/BugFree-Samia"
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-2 bg-gradient-to-r from-purple-500 to-indigo-500 text-white rounded-lg px-4 py-2 justify-center w-full shadow hover:opacity-90"
-              >
-                <img src={github} alt="GitHub" className="w-5" />
-                <span>Contribute</span>
-              </a>
-            </li>
           </ul>
         </div>
       )}

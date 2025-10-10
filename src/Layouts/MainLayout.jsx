@@ -1,29 +1,30 @@
-import React from 'react';
-import { Outlet, useLocation } from 'react-router';
+// src/Layouts/MainLayout.jsx
+import { Outlet, useNavigation, useLocation } from 'react-router';
 import Navbar from '../Components/Navbar';
+import Banner from '../Components/Banner';
 import Footer from '../Components/Footer';
-import Banner from '../Components/Banner'; 
+import Loading from '../Pages/Loading';
 
 const MainLayout = () => {
+  const navigation = useNavigation();
   const location = useLocation();
-
-  // Condition to check if the current path is the Home page ("/")
-  const isHomePage = location.pathname === '/'; 
+  
+  // Check if current page is home page
+  const isHomePage = location.pathname === '/';
 
   return (
-    <div>
-      {/* 1. Navbar will ALWAYS render at the top */}
+    <div className="min-h-screen flex flex-col">
       <Navbar />
-
-      {/* 2. Banner will ONLY render if it's the Home Page */}
-      {isHomePage && <Banner />} 
       
-      {/* 3. Outlet will render the main content of the current page (Home, Apps, Installation, etc.) */}
-      <div className="min-h-screen">
-          <Outlet />
-      </div>
+      {/* Show Banner only on home page */}
+      {isHomePage && <Banner />}
 
-      {/* 4. Footer will ALWAYS render at the bottom */}
+      <main className="flex-grow relative">
+        {/* Show loading during page navigation */}
+        {navigation.state === 'loading' && <Loading message="Loading page..." />}
+        <Outlet />
+      </main>
+      
       <Footer />
     </div>
   );
