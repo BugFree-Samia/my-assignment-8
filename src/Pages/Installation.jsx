@@ -2,11 +2,13 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router';
 import toast, { Toaster } from 'react-hot-toast';
-import AppsData from '../Pages/App/AppsData'; // Import your AppsData
+import Loading from '../Pages/Loading'; // Loading import করুন
 
 const Installation = () => {
   const [installedApps, setInstalledApps] = useState([]);
   const [sortOrder, setSortOrder] = useState('high-low');
+  const [isLoading, setIsLoading] = useState(true); // Step 1: Loading state add
+  const [isNavigating, setIsNavigating] = useState(false); // Step 3: Navigation loading
 
   // Load installed apps from localStorage
   useEffect(() => {
@@ -14,7 +16,23 @@ const Installation = () => {
     if (savedApps) {
       setInstalledApps(JSON.parse(savedApps));
     }
+    // Loading delay add
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 500);
+    
+    return () => clearTimeout(timer);
   }, []);
+
+  // Step 1: Loading show korbe
+  if (isLoading) {
+    return <Loading message="Loading your installed apps..." />;
+  }
+
+  // Step 3: Navigation loading show korbe
+  if (isNavigating) {
+    return <Loading message="Navigating to apps..." />;
+  }
 
   // Sort apps based on selected order
   const sortedApps = [...installedApps].sort((a, b) => {
@@ -52,7 +70,7 @@ const Installation = () => {
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 py-8">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Header Section - Picture er moto */}
+        {/* Header Section */}
         <div className="text-center mb-12">
           <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
             Your Installed Apps
@@ -64,14 +82,14 @@ const Installation = () => {
 
         {/* Stats and Sort Section */}
         <div className="flex flex-col sm:flex-row justify-between items-center mb-8 gap-4">
-          {/* Apps Count - Picture er moto */}
+          {/* Apps Count */}
           <div className="text-center sm:text-left">
             <h2 className="text-xl font-bold text-gray-800">
               {sortedApps.length} Apps Found
             </h2>
           </div>
 
-          {/* Sort Dropdown - Picture er moto "Sort By Size" er poriborte "Sort By Downloads" */}
+          {/* Sort Dropdown */}
           <div className="flex items-center gap-3">
             <label htmlFor="sort" className="text-gray-700 font-medium text-sm">
               Sort By Downloads:
@@ -88,7 +106,7 @@ const Installation = () => {
           </div>
         </div>
 
-        {/* Apps List - Picture er moto design */}
+        {/* Apps List */}
         {sortedApps.length > 0 ? (
           <div className="space-y-6">
             {sortedApps.map((app) => (
@@ -118,7 +136,7 @@ const Installation = () => {
                         {app.description}
                       </p>
                       
-                      {/* App Stats - Picture er moto SM, MB format */}
+                      {/* App Stats */}
                       <div className="flex flex-wrap items-center gap-4 text-sm text-gray-700">
                         <div className="flex items-center gap-2 bg-blue-50 px-3 py-1 rounded-full">
                           <span className="font-semibold">SM</span>
@@ -138,7 +156,7 @@ const Installation = () => {
                   {/* Uninstall Button - Right Side */}
                   <button
                     onClick={() => handleUninstall(app.id, app.title)}
-                    className="px-8 py-3 bg-red-500 text-white font-bold rounded-xl hover:bg-red-600 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105 text-sm whitespace-nowrap"
+                    className="px-8 py-3 bg-green-500 text-white font-bold rounded-xl hover:bg-red-600 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105 text-sm whitespace-nowrap"
                   >
                     Uninstall
                   </button>
@@ -157,8 +175,10 @@ const Installation = () => {
               <p className="text-gray-600 mb-8">
                 You haven't installed any apps yet. Install apps from the Apps page to see them here!
               </p>
+              {/* Step 3: Navigation loading add */}
               <Link
                 to="/app"
+                onClick={() => setIsNavigating(true)}
                 className="inline-block px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold rounded-xl shadow-lg hover:from-blue-600 hover:to-purple-700 transition-all duration-200"
               >
                 Browse Apps
@@ -167,19 +187,17 @@ const Installation = () => {
           </div>
         )}
 
-        {/* Divider - Picture er moto */}
+        {/* Divider */}
         <div className="my-12 border-t border-gray-300"></div>
 
-        {/* Footer Section - Picture er moto */}
+        {/* Footer Section */}
         <div className="text-center space-y-6">
-          {/* Hello.IO - Picture er moto */}
           <div>
             <h3 className="text-2xl font-bold text-gray-800 mb-2">
               Hello.IO
             </h3>
           </div>
           
-          {/* Copyright - Picture er moto */}
           <div className="text-gray-500 text-sm">
             <p>Copyright © 2005 - All right reserved</p>
           </div>
