@@ -42,7 +42,7 @@ const Banner = () => {
             {/* Center Phone Image */}
             <div className="mt-10 flex justify-center">
                 <img
-                    src="./../../public/assets/hero.png"
+                    src="https://i.ibb.co.com/FbmvbxF9/hero.png"
                     alt="App Preview"
                     className="w-[600px]"
                 />

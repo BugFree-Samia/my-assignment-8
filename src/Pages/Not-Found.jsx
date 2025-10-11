@@ -15,7 +15,7 @@ const NotFound = () => {
       <div className="w-full max-w-xs sm:max-w-sm md:max-w-md mb-6 sm:mb-8">
         <div className="flex items-center justify-center">
           <img 
-            src="./../../public/assets/App-Error.png" 
+            src="https://i.ibb.co.com/5zxJ8D5/App-Error.png" 
             alt="404 Page Not Found" 
             className="w-64 h-48 sm:w-80 sm:h-60 md:w-96 md:h-72 object-contain" 
           /> 

@@ -306,7 +306,7 @@ const AppsData = [
         ],
     },
     {
-        image: "./../../../public/assets/demo-app (6).webp",
+        image: "https://i.ibb.co.com/MxD6k3jV/demo-app-6.webp",
         title: "FoodFlicks",
         companyName: "ByteCooks",
         id: 18,
