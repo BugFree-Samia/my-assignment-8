@@ -1,16 +1,38 @@
-# React + Vite
+# 🌸 HERO.IO
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+### 📝 Description
+**HERO.IO** is a responsive React-based web application that showcases various applications developed by me .  
+Users can explore all apps, search by name, view detailed information, and install or uninstall apps using LocalStorage.  
+The site is fully responsive, includes smooth page navigation, and displays loading animations for better user experience.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### 🌐 Website Features
+- Responsive design for all devices (mobile, tablet, desktop)  
+- Navigation bar with logo and active route indication  
+- Banner and state cards on the home page  
+- All Apps page with live search and total app count  
+- Case-insensitive search functionality  
+- App details page with install button and success toast  
+- Review chart visualization using Recharts  
+- My Installation page to manage installed apps  
+- LocalStorage support for installed/uninstalled apps  
+- Custom 404 error page  
+- Loading animation during navigation and search operations  
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+###  Technologies Used
+- **React JS** — Frontend library  
+- **React Router** — For routing and page navigation  
+- **Tailwind CSS** — For responsive and modern UI design  
+- **Recharts** — For chart visualization on app details page  
+- **React Toastify** — For success and notification toasts  
+- **LocalStorage API** — For storing installed apps data  
+- **Vercel / Netlify** — For deployment  
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 💻 Developer
+**Name:** Atkia Mahmuda  
+**GitHub:** [BugFree-Samia](https://github.com/BugFree-Samia)
