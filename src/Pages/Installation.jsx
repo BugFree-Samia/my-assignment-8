@@ -1,3 +1,4 @@
+
 // src/pages/Installation.jsx
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router';
@@ -7,8 +8,8 @@ import Loading from '../Pages/Loading';
 const Installation = () => {
   const [installedApps, setInstalledApps] = useState([]);
   const [sortOrder, setSortOrder] = useState('high-low');
-  const [isLoading, setIsLoading] = useState(true); // Step 1: Loading state add
-  const [isNavigating, setIsNavigating] = useState(false); // Step 3: Navigation loading
+  const [isLoading, setIsLoading] = useState(true);
+  const [isNavigating, setIsNavigating] = useState(false);
 
   // Load installed apps from localStorage
   useEffect(() => {
@@ -16,7 +17,6 @@ const Installation = () => {
     if (savedApps) {
       setInstalledApps(JSON.parse(savedApps));
     }
-    // Loading delay add
     const timer = setTimeout(() => {
       setIsLoading(false);
     }, 500);
@@ -24,12 +24,10 @@ const Installation = () => {
     return () => clearTimeout(timer);
   }, []);
 
-  // Step 1: Loading show korbe
   if (isLoading) {
     return <Loading message="Loading your installed apps..." />;
   }
 
-  // Step 3: Navigation loading show korbe
   if (isNavigating) {
     return <Loading message="Navigating to apps..." />;
   }
@@ -89,19 +87,15 @@ const Installation = () => {
             </h2>
           </div>
 
-          {/* Sort Dropdown */}
+          {/* Sort Dropdown - Updated Design */}
           <div className="flex items-center gap-3">
-            <label htmlFor="sort" className="text-gray-700 font-medium text-sm">
-              Sort By Downloads:
-            </label>
             <select
-              id="sort"
               value={sortOrder}
               onChange={handleSortChange}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white shadow-sm text-sm"
+              className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white shadow-sm text-sm text-gray-700"
             >
-              <option value="high-low">High - Low</option>
-              <option value="low-high">Low - High</option>
+              <option value="high-low">Sort By Downloads : High - Low</option>
+              <option value="low-high">Sort By Downloads: Low - High</option>
             </select>
           </div>
         </div>
@@ -165,32 +159,43 @@ const Installation = () => {
             ))}
           </div>
         ) : (
-          /* Empty State */
-          <div className="text-center py-16 bg-white rounded-2xl shadow-lg border border-gray-200">
+          /* Updated Empty State - Without Image */
+          <div className="text-center py-20 bg-white rounded-2xl shadow-lg border border-gray-200">
             <div className="max-w-md mx-auto">
-              <div className="text-6xl mb-4">📱</div>
+              {/* Modern Icon */}
+              <div className="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-blue-100 to-purple-100 rounded-full flex items-center justify-center">
+                <svg 
+                  className="w-12 h-12 text-blue-500" 
+                  fill="none" 
+                  stroke="currentColor" 
+                  viewBox="0 0 24 24"
+                >
+                  <path 
+                    strokeLinecap="round" 
+                    strokeLinejoin="round" 
+                    strokeWidth={1.5} 
+                    d="M12 6v6m0 0v6m0-6h6m-6 0H6"
+                  />
+                </svg>
+              </div>
+              
               <h3 className="text-2xl font-bold text-gray-800 mb-4">
-                No Apps Installed
+                No Apps Installed Yet
               </h3>
-              <p className="text-gray-600 mb-8">
-                You haven't installed any apps yet. Install apps from the Apps page to see them here!
+              <p className="text-gray-600 mb-8 leading-relaxed">
+                Your installed apps will appear here. Start exploring our amazing collection of apps and install your favorites!
               </p>
-              {/* Step 3: Navigation loading add */}
+              
               <Link
                 to="/app"
                 onClick={() => setIsNavigating(true)}
-                className="inline-block px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold rounded-xl shadow-lg hover:from-blue-600 hover:to-purple-700 transition-all duration-200"
+                className="inline-block px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold rounded-xl shadow-lg hover:from-blue-600 hover:to-purple-700 transition-all duration-200 hover:shadow-xl transform hover:scale-105"
               >
-                Browse Apps
+                Discover Apps
               </Link>
             </div>
           </div>
         )}
-
-        
-
-        
-        
       </div>
       
       <Toaster 

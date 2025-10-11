@@ -1,6 +1,6 @@
 // src/components/Loading.jsx
 import React from 'react';
-import logo from './../../public/assets/logo.png'; // Adjust path as needed
+import logo from './../../public/assets/logo.png'; 
 
 const Loading = ({ message = "Loading..." }) => {
   return (

@@ -1,5 +1,5 @@
-import { Link } from "react-router";
-import { useState } from "react";
+import { Link } from "react-router"; 
+import { useState, useEffect } from "react"; 
 import AppsData from "./App/AppsData";
 import download from "./../../public/assets/icon-downloads.png"
 import rating from "./../../public/assets/icon-ratings.png"
@@ -14,12 +14,32 @@ const formatDownloads = (num) => {
 const Home = () => {
     const [isNavigating, setIsNavigating] = useState(false);
     const [navigatingTo, setNavigatingTo] = useState('');
+    const [isLoading, setIsLoading] = useState(true); 
+
+    
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setIsLoading(false);
+        }, 800);
+
+        return () => clearTimeout(timer);
+    }, []);
 
     const handleNavigation = (path) => {
         setIsNavigating(true);
         setNavigatingTo(path);
+        
+        setTimeout(() => {
+            setIsNavigating(false);
+        }, 1500);
     };
 
+    //Step 1: Initial loading show korbe
+    if (isLoading) {
+        return <Loading message="Loading....." />;
+    }
+
+    // Step 2: Navigation loading show korbe
     if (isNavigating) {
         let message = "Loading...";
         if (navigatingTo.includes('/app/')) {
@@ -90,7 +110,6 @@ const Home = () => {
                 </Link>
             </div>
 
-            {/* Empty State (if no apps) */}
             {(!AppsData || AppsData.length === 0) && (
                 <div className="text-center py-12">
                     <p className="text-gray-500 text-lg">No trending apps available at the moment.</p>

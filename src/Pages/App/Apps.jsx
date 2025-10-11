@@ -1,6 +1,5 @@
-// src/pages/App/Apps.jsx
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router";
+import { Link } from "react-router"; 
 import AppsData from "./AppsData";
 import download from "./../../../public/assets/icon-downloads.png";
 import rating from "./../../../public/assets/icon-ratings.png";
@@ -19,6 +18,16 @@ const Apps = () => {
   const [isSearching, setIsSearching] = useState(false);
   const [isNavigating, setIsNavigating] = useState(false);
   const [navigatingTo, setNavigatingTo] = useState('');
+  const [isLoading, setIsLoading] = useState(true);
+
+  
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 500);
+
+    return () => clearTimeout(timer); 
+  }, []); 
 
   // Search operation with loading
   useEffect(() => {
@@ -28,8 +37,8 @@ const Apps = () => {
     }
 
     setIsSearching(true);
-
-    // Simulate search delay for better UX
+    
+    
     const searchTimer = setTimeout(() => {
       const filtered = AppsData.filter(app =>
         app.title.toLowerCase().includes(searchTerm.toLowerCase())
@@ -44,13 +53,19 @@ const Apps = () => {
   const handleNavigation = (path) => {
     setIsNavigating(true);
     setNavigatingTo(path);
+    
+    
+    setTimeout(() => {
+           setIsNavigating(false);
+    }, 1000);
   };
 
-  // Function to clear search and show all apps
-  const handleShowAll = () => {
-    setSearchTerm("");
-  };
+  //  Loading show korbe
+  if (isLoading) {
+    return <Loading message="Loading your apps..." />;
+  }
 
+  // Navigation loading show korbe
   if (isNavigating) {
     let message = "Loading...";
     if (navigatingTo.includes('/app/')) {
@@ -58,6 +73,11 @@ const Apps = () => {
     }
     return <Loading message={message} />;
   }
+
+  // Function to clear search and show all apps
+  const handleShowAll = () => {
+    setSearchTerm("");
+  };
 
   return (
     <div className="p-6 max-w-7xl mx-auto">
@@ -109,7 +129,7 @@ const Apps = () => {
               onClick={handleShowAll}
               className="absolute right-3 top-2 text-gray-500 hover:text-gray-700 text-sm font-medium"
             >
-
+              Clear
             </button>
           )}
         </div>
@@ -125,8 +145,8 @@ const Apps = () => {
         ) : filteredApps.length > 0 ? (
           // Show filtered apps
           filteredApps.map((app) => (
-            <Link
-              key={app.id}
+            <Link 
+              key={app.id} 
               to={`/app/${app.id}`}
               onClick={() => handleNavigation(`/app/${app.id}`)}
               className="border p-5 rounded-xl shadow-sm hover:shadow-md transition bg-white block"
@@ -136,7 +156,7 @@ const Apps = () => {
                 alt={app.title}
                 className="w-full h-48 object-cover rounded-md mb-3"
               />
-
+              
               <h3 className="text-lg font-semibold">{app.title}</h3>
               <p className="text-gray-600 text-sm mb-3">{app.companyName}</p>
 
@@ -164,9 +184,9 @@ const Apps = () => {
             <p className="text-gray-400 text-lg mb-8">
               No apps match your search "<span className="font-semibold">{searchTerm}</span>"
             </p>
-
+            
             <div className="mt-8 flex justify-center items-center w-full">
-              <button
+              <button 
                 onClick={handleShowAll}
                 className="px-6 py-3 bg-gradient-to-r from-purple-500 to-indigo-500 text-white font-semibold rounded-lg hover:from-purple-600 hover:to-indigo-600 transition-all duration-200 shadow-lg"
               >
