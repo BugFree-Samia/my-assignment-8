@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router';
 import toast, { Toaster } from 'react-hot-toast';
-import Loading from '../Pages/Loading'; // Loading import করুন
+import Loading from '../Pages/Loading'; 
 
 const Installation = () => {
   const [installedApps, setInstalledApps] = useState([]);
@@ -187,21 +187,10 @@ const Installation = () => {
           </div>
         )}
 
-        {/* Divider */}
-        <div className="my-12 border-t border-gray-300"></div>
+        
 
-        {/* Footer Section */}
-        <div className="text-center space-y-6">
-          <div>
-            <h3 className="text-2xl font-bold text-gray-800 mb-2">
-              Hello.IO
-            </h3>
-          </div>
-          
-          <div className="text-gray-500 text-sm">
-            <p>Copyright © 2005 - All right reserved</p>
-          </div>
-        </div>
+        
+        
       </div>
       
       <Toaster 

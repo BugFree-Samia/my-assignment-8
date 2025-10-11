@@ -1,7 +1,9 @@
 import { Link } from "react-router";
+import { useState } from "react";
 import AppsData from "./App/AppsData";
 import download from "./../../public/assets/icon-downloads.png"
 import rating from "./../../public/assets/icon-ratings.png"
+import Loading from "../Pages/Loading";
 
 const formatDownloads = (num) => {
     if (num >= 1000000) return (num / 1000000).toFixed(1) + "M";
@@ -10,6 +12,24 @@ const formatDownloads = (num) => {
 };
 
 const Home = () => {
+    const [isNavigating, setIsNavigating] = useState(false);
+    const [navigatingTo, setNavigatingTo] = useState('');
+
+    const handleNavigation = (path) => {
+        setIsNavigating(true);
+        setNavigatingTo(path);
+    };
+
+    if (isNavigating) {
+        let message = "Loading...";
+        if (navigatingTo.includes('/app/')) {
+            message = "Opening app details...";
+        } else if (navigatingTo === '/app') {
+            message = "Loading all apps...";
+        }
+        return <Loading message={message} />;
+    }
+
     return (
         <div className="p-4 sm:p-6 max-w-7xl mx-auto">
             {/* Title Section */}
@@ -26,6 +46,7 @@ const Home = () => {
                     <Link 
                         key={app.id} 
                         to={`/app/${app.id}`}
+                        onClick={() => handleNavigation(`/app/${app.id}`)}
                         className="border p-4 sm:p-5 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300 bg-white block"
                     >
                         <img
@@ -62,6 +83,7 @@ const Home = () => {
             <div className="mt-8 sm:mt-12 flex justify-center items-center w-full">
                 <Link 
                     to="/app" 
+                    onClick={() => handleNavigation('/app')}
                     className="px-6 py-3 bg-gradient-to-r from-purple-500 to-indigo-500 text-white font-semibold rounded-lg hover:from-purple-600 hover:to-indigo-600 transition-all duration-200 shadow-lg text-center"
                 >
                     Show All Apps

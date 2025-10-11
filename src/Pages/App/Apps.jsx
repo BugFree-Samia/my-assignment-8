@@ -1,9 +1,10 @@
 // src/pages/App/Apps.jsx
 import React, { useState, useEffect } from "react";
+import { Link } from "react-router";
 import AppsData from "./AppsData";
 import download from "./../../../public/assets/icon-downloads.png";
 import rating from "./../../../public/assets/icon-ratings.png";
-import { Link } from "react-router";
+import Loading, { InlineLoading } from "../Loading";
 
 // Helper function to format download numbers
 const formatDownloads = (num) => {
@@ -16,6 +17,8 @@ const Apps = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [filteredApps, setFilteredApps] = useState(AppsData);
   const [isSearching, setIsSearching] = useState(false);
+  const [isNavigating, setIsNavigating] = useState(false);
+  const [navigatingTo, setNavigatingTo] = useState('');
 
   // Search operation with loading
   useEffect(() => {
@@ -25,7 +28,7 @@ const Apps = () => {
     }
 
     setIsSearching(true);
-    
+
     // Simulate search delay for better UX
     const searchTimer = setTimeout(() => {
       const filtered = AppsData.filter(app =>
@@ -38,10 +41,23 @@ const Apps = () => {
     return () => clearTimeout(searchTimer);
   }, [searchTerm]);
 
+  const handleNavigation = (path) => {
+    setIsNavigating(true);
+    setNavigatingTo(path);
+  };
+
   // Function to clear search and show all apps
   const handleShowAll = () => {
     setSearchTerm("");
   };
+
+  if (isNavigating) {
+    let message = "Loading...";
+    if (navigatingTo.includes('/app/')) {
+      message = "Opening app details...";
+    }
+    return <Loading message={message} />;
+  }
 
   return (
     <div className="p-6 max-w-7xl mx-auto">
@@ -81,9 +97,21 @@ const Apps = () => {
             onChange={(e) => setSearchTerm(e.target.value)}
             className="w-full pl-10 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm"
           />
-         
-          
-        
+          {/* Loading indicator in search */}
+          {isSearching && (
+            <div className="absolute right-3 top-2">
+              <div className="w-5 h-5 border-2 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+            </div>
+          )}
+          {/* Clear search button */}
+          {searchTerm && !isSearching && (
+            <button
+              onClick={handleShowAll}
+              className="absolute right-3 top-2 text-gray-500 hover:text-gray-700 text-sm font-medium"
+            >
+
+            </button>
+          )}
         </div>
       </div>
 
@@ -91,18 +119,16 @@ const Apps = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
         {isSearching ? (
           // Show loading during search
-          <div className="col-span-full flex justify-center items-center py-12">
-            <div className="text-center">
-              <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
-              <p className="text-blue-500">Searching apps...</p>
-            </div>
+          <div className="col-span-full">
+            <InlineLoading message="Searching apps..." />
           </div>
         ) : filteredApps.length > 0 ? (
           // Show filtered apps
           filteredApps.map((app) => (
-            <Link 
-              key={app.id} 
+            <Link
+              key={app.id}
               to={`/app/${app.id}`}
+              onClick={() => handleNavigation(`/app/${app.id}`)}
               className="border p-5 rounded-xl shadow-sm hover:shadow-md transition bg-white block"
             >
               <img
@@ -110,7 +136,7 @@ const Apps = () => {
                 alt={app.title}
                 className="w-full h-48 object-cover rounded-md mb-3"
               />
-              
+
               <h3 className="text-lg font-semibold">{app.title}</h3>
               <p className="text-gray-600 text-sm mb-3">{app.companyName}</p>
 
@@ -138,9 +164,9 @@ const Apps = () => {
             <p className="text-gray-400 text-lg mb-8">
               No apps match your search "<span className="font-semibold">{searchTerm}</span>"
             </p>
-            
+
             <div className="mt-8 flex justify-center items-center w-full">
-              <button 
+              <button
                 onClick={handleShowAll}
                 className="px-6 py-3 bg-gradient-to-r from-purple-500 to-indigo-500 text-white font-semibold rounded-lg hover:from-purple-600 hover:to-indigo-600 transition-all duration-200 shadow-lg"
               >

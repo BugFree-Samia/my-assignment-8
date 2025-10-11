@@ -1,6 +1,6 @@
 const Banner = () => {
     return (
-        <section className="w-full bg-white text-center mt-20">
+        <section className="w-full bg-gray-100 text-center mt-20">
             {/* Heading */}
             <h1 className="text-3xl md:text-5xl font-bold">
                 We Build <br /> <span className="text-purple-600">Productive</span> Apps

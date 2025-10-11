@@ -13,7 +13,7 @@ const MainLayout = () => {
   const isHomePage = location.pathname === '/';
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-gray-100">
       <Navbar />
       
       {/* Show Banner only on home page */}
